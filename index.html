@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation for Shuttle</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f5;
+            color: #172b22;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .shuttle {
+            font-size: 65px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #168c50;
+            font-size: clamp(30px, 7vw, 42px);
+            letter-spacing: 2px;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        h1 span {
+            display: block;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #64756c;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .notice {
+            background: #e2f4e9;
+            border-left: 4px solid #168c50;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0 25px;
+            color: #24623e;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .payment-card {
+            display: block;
+            background: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #168c50;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            transition: 0.2s;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-card span {
+            display: block;
+            font-size: 13px;
+            color: #829087;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+
+        .cash-card {
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            color: #829087;
+            font-size: 13px;
+            padding: 30px 10px 15px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .payment-card {
+                padding: 25px 10px;
+                font-size: 16px;
+            }
+
+            .cash-card {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="shuttle">🏸</div>
+
+            <h1>
+                DONATION
+                <span>FOR SHUTTLE</span>
+            </h1>
+
+            <p class="subtitle">
+                Help us grab a shuttle.
+            </p>
+        </header>
+
+        <div class="notice">
+            Every donation matters.
+        </div>
+
+        <div class="payment-grid">
+
+            <a class="payment-card" href="payment.html?method=easypaisa">
+                Easypaisa
+                <span>Tap to view QR code</span>
+            </a>
+
+            <a class="payment-card" href="payment.html?method=jazzcash">
+                JazzCash
+                <span>Tap to view QR code</span>
+            </a>
+
+            <a class="payment-card" href="payment.html?method=nayapay">
+                NayaPay
+                <span>Tap to view QR code</span>
+            </a>
+
+            <a class="payment-card" href="payment.html?method=sadapay">
+                SadaPay
+                <span>Tap to view QR code</span>
+            </a>
+
+            <a class="payment-card" href="payment.html?method=usdt">
+                USDT
+                <span>TRC20 Network</span>
+            </a>
+
+            <a class="payment-card" href="payment.html?method=btc">
+                Bitcoin
+                <span>Bitcoin Network</span>
+            </a>
+
+            <a class="payment-card cash-card" href="payment.html?method=cash">
+                Cash
+                <span>Donate in cash</span>
+            </a>
+
+        </div>
+
+        <footer>
+            Thank you for your support! 🏸
+        </footer>
+
+    </div>
+
+</body>
+</html>
