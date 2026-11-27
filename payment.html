@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment QR Code</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f5;
+            color: #172b22;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #168c50;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .description {
+            color: #829087;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .qr-image {
+            width: 100%;
+            max-width: 270px;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            margin: 10px auto;
+            display: block;
+        }
+
+        .network {
+            display: inline-block;
+            margin: 10px 0 20px;
+            padding: 7px 15px;
+            background: #e8f5ed;
+            color: #168c50;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cash-message {
+            background: #e8f5ed;
+            color: #24623e;
+            padding: 22px 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .cash-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .iban-box {
+            background: #e8f5ed;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            color: #24623e;
+        }
+
+        .iban-box p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .iban-box strong {
+            display: block;
+            margin: 10px 0 15px;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        .iban-box button {
+            background: #168c50;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .iban-box button:hover {
+            background: #117441;
+        }
+
+        #copy-status {
+            color: #168c50;
+            font-size: 13px;
+            margin-top: 10px;
+            min-height: 16px;
+        }
+
+        .back-button {
+            display: block;
+            width: 100%;
+            background: #168c50;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background: #117441;
+        }
+
+        .error {
+            color: #c0392b;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-container">
+
+        <h1 id="payment-title">Payment</h1>
+
+        <p class="description" id="description">
+            Scan the QR code to make your donation.
+        </p>
+
+        <img
+            id="qr-image"
+            class="qr-image"
+            src=""
+            alt="Payment QR Code"
+        >
+
+        <div id="network" class="network" style="display:none;"></div>
+
+        <div id="iban-section" style="display:none;">
+            <div class="iban-box">
+                <p>SadaPay IBAN</p>
+                <strong id="iban-number">PK69SADA0000003452584965</strong>
+
+                <button onclick="copyIBAN()" type="button">
+                    Copy IBAN
+                </button>
+
+                <p id="copy-status"></p>
+            </div>
+        </div>
+
+        <div id="cash-message" class="cash-message" style="display:none;">
+            <div class="cash-icon">💵</div>
+
+            <p>
+                Just put the cash in the black bag near buttons socket.
+            </p>
+            <strong>Every donation matters!</strong>
+        </div>
+
+        <div id="error" class="error" style="display:none;">
+            Invalid payment method.
+        </div>
+
+        <button
+            type="button"
+            class="back-button"
+            onclick="goBackToDonations()">
+            ← Back to Donations
+        </button>
+
+    </div>
+
+    <script>
+        const payments = {
+            easypaisa: {
+                name: "Easypaisa",
+                image: "easypaisa-qr.png"
+            },
+
+            jazzcash: {
+                name: "JazzCash",
+                image: "jazzcash-qr.jpg"
+            },
+
+            nayapay: {
+                name: "NayaPay",
+                image: "nayapay-qr.jpg"
+            },
+
+            sadapay: {
+                name: "SadaPay",
+                type: "iban"
+            },
+
+            usdt: {
+                name: "USDT",
+                image: "usdt-qr.jpg",
+                network: "TRC20 NETWORK"
+            },
+
+            btc: {
+                name: "Bitcoin",
+                image: "btc-qr.jpg",
+                network: "BITCOIN NETWORK"
+            },
+
+            cash: {
+                name: "Cash Donation",
+                type: "cash"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const method = params.get("method");
+        const payment = payments[method];
+
+        const title = document.getElementById("payment-title");
+        const description = document.getElementById("description");
+        const qrImage = document.getElementById("qr-image");
+        const network = document.getElementById("network");
+        const cashMessage = document.getElementById("cash-message");
+        const ibanSection = document.getElementById("iban-section");
+        const error = document.getElementById("error");
+
+        if (payment) {
+
+            title.textContent = payment.name;
+            document.title = payment.name;
+
+            if (payment.type === "iban") {
+
+                qrImage.style.display = "none";
+                description.textContent = "Use the IBAN below to send your donation.";
+                ibanSection.style.display = "block";
+
+            } else if (payment.type === "cash") {
+
+                qrImage.style.display = "none";
+                description.textContent = "Support our shuttle collection.";
+                cashMessage.style.display = "block";
+
+            } else {
+
+                qrImage.src = payment.image;
+                qrImage.alt = payment.name + " QR Code";
+
+                qrImage.onerror = function () {
+                    qrImage.style.display = "none";
+                    error.textContent =
+                        "QR image not found. Please check the image filename.";
+                    error.style.display = "block";
+                };
+
+                if (payment.network) {
+                    network.textContent = payment.network;
+                    network.style.display = "inline-block";
+                }
+            }
+
+        } else {
+
+            title.textContent = "Payment Not Found";
+            qrImage.style.display = "none";
+            description.style.display = "none";
+            error.style.display = "block";
+        }
+
+        function copyIBAN() {
+            const iban = document.getElementById("iban-number").textContent.trim();
+            const status = document.getElementById("copy-status");
+
+            function fallbackCopy() {
+                const temp = document.createElement("textarea");
+                temp.value = iban;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand("copy");
+                    status.textContent = "IBAN copied!";
+                } catch (e) {
+                    status.textContent = "Copy failed. Please copy manually.";
+                }
+                document.body.removeChild(temp);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(iban)
+                    .then(() => { status.textContent = "IBAN copied!"; })
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function goBackToDonations() {
+            window.location.href = "./index.html";
+        }
+    </script>
+
+</body>
+</html>
