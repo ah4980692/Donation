@@ -3,19 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment QR Code</title>
+    <title>Payment</title>
 
     <style>
-        * {
-            box-sizing: border-box;
+        :root {
+            --bg: #eef5f1;
+            --card: #ffffff;
+            --text: #14281f;
+            --muted: #6b7d73;
+            --green: #168c50;
+            --green-dark: #0f6b3c;
+            --soft: #e2f4e9;
+            --border: #d3e5da;
+            --shadow: 0 8px 28px rgba(20, 60, 40, 0.12);
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e1713;
+                --card: #17241d;
+                --text: #e8f2ec;
+                --muted: #8fa398;
+                --green: #3ccf84;
+                --green-dark: #2aa868;
+                --soft: #1b3326;
+                --border: #2a4234;
+                --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             padding: 20px;
-            font-family: Arial, sans-serif;
-            background: #f3f7f5;
-            color: #172b22;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background:
+                radial-gradient(circle at top, var(--soft), transparent 55%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -23,25 +50,66 @@
         }
 
         .payment-container {
-            background: white;
+            background: var(--card);
             width: 100%;
-            max-width: 420px;
-            padding: 30px 20px;
-            border-radius: 18px;
+            max-width: 430px;
+            padding: 32px 22px 26px;
+            border-radius: 22px;
             text-align: center;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            box-shadow: var(--shadow);
+            animation: rise 0.35s ease-out;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .badge {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            background: var(--soft);
+        }
+
+        .badge.logo {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 8px;
+        }
+
+        .badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         h1 {
-            color: #168c50;
-            font-size: 27px;
-            margin: 0 0 10px;
+            color: var(--green);
+            font-size: 28px;
+            margin: 0 0 8px;
         }
 
         .description {
-            color: #829087;
-            font-size: 14px;
-            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 14.5px;
+            margin: 0 0 22px;
+            line-height: 1.5;
+        }
+
+        .qr-wrap {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
         .qr-image {
@@ -49,100 +117,112 @@
             max-width: 270px;
             aspect-ratio: 1 / 1;
             object-fit: contain;
-            margin: 10px auto;
             display: block;
         }
 
         .network {
             display: inline-block;
-            margin: 10px 0 20px;
+            margin: 16px 0 4px;
             padding: 7px 15px;
-            background: #e8f5ed;
-            color: #168c50;
+            background: var(--soft);
+            color: var(--green);
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-box {
+            background: var(--soft);
+            border: 1px dashed var(--green);
+            padding: 18px 14px;
+            border-radius: 14px;
+            margin: 10px 0 4px;
+        }
+
+        .copy-label {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .copy-value {
+            display: block;
+            margin: 10px 0 14px;
+            font-family: ui-monospace, "SF Mono", Consolas, monospace;
+            font-size: 15px;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .copy-btn:hover { background: var(--green-dark); }
+        .copy-btn:active { transform: scale(0.97); }
+
+        @media (prefers-color-scheme: dark) {
+            .copy-btn, .back-button { color: #08130d; }
+        }
+
+        .copy-status {
+            color: var(--green);
+            font-size: 13px;
+            margin: 10px 0 0;
+            min-height: 16px;
+            font-weight: 600;
         }
 
         .cash-message {
-            background: #e8f5ed;
-            color: #24623e;
-            padding: 22px 15px;
-            border-radius: 12px;
-            margin: 20px 0;
+            background: var(--soft);
+            padding: 22px 16px;
+            border-radius: 14px;
             line-height: 1.6;
             font-size: 15px;
         }
 
-        .cash-icon {
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
-
-        .iban-box {
-            background: #e8f5ed;
-            padding: 20px 15px;
-            border-radius: 12px;
-            margin: 15px 0;
-            color: #24623e;
-        }
-
-        .iban-box p {
-            margin: 0;
-            font-size: 14px;
-        }
-
-        .iban-box strong {
-            display: block;
-            margin: 10px 0 15px;
-            font-size: 16px;
-            word-break: break-all;
-        }
-
-        .iban-box button {
-            background: #168c50;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .iban-box button:hover {
-            background: #117441;
-        }
-
-        #copy-status {
-            color: #168c50;
-            font-size: 13px;
-            margin-top: 10px;
-            min-height: 16px;
-        }
+        .cash-icon { font-size: 46px; margin-bottom: 8px; }
+        .cash-message p { margin: 0 0 10px; }
 
         .back-button {
             display: block;
             width: 100%;
-            background: #168c50;
-            color: white;
-            padding: 13px;
+            background: var(--green);
+            color: #fff;
+            padding: 14px;
             border: none;
-            border-radius: 9px;
-            text-decoration: none;
+            border-radius: 12px;
             font-weight: bold;
             font-size: 16px;
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 24px;
+            transition: background 0.2s;
         }
 
-        .back-button:hover {
-            background: #117441;
-        }
+        .back-button:hover { background: var(--green-dark); }
 
         .error {
-            color: #c0392b;
-            padding: 20px 0;
+            color: #d64535;
+            padding: 14px 0 0;
+            font-size: 14px;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .payment-container { animation: none; }
         }
     </style>
 </head>
@@ -151,163 +231,181 @@
 
     <div class="payment-container">
 
+        <div class="badge" id="badge">💚</div>
+
         <h1 id="payment-title">Payment</h1>
 
         <p class="description" id="description">
             Scan the QR code to make your donation.
         </p>
 
-        <img
-            id="qr-image"
-            class="qr-image"
-            src=""
-            alt="Payment QR Code"
-        >
-
-        <div id="network" class="network" style="display:none;"></div>
-
-        <div id="iban-section" style="display:none;">
-            <div class="iban-box">
-                <p>SadaPay IBAN</p>
-                <strong id="iban-number">PK69SADA0000003452584965</strong>
-
-                <button onclick="copyIBAN()" type="button">
-                    Copy IBAN
-                </button>
-
-                <p id="copy-status"></p>
-            </div>
+        <div class="qr-wrap" id="qr-wrap">
+            <img id="qr-image" class="qr-image" src="" alt="Payment QR Code">
         </div>
 
-        <div id="cash-message" class="cash-message" style="display:none;">
-            <div class="cash-icon">💵</div>
+        <div id="network" class="network hidden"></div>
 
-            <p>
-                Just put the cash in the black bag near buttons socket.
-            </p>
+        <div id="copy-section" class="copy-box hidden">
+            <p class="copy-label" id="copy-label">IBAN</p>
+            <strong class="copy-value" id="copy-value"></strong>
+            <button class="copy-btn" id="copy-btn" type="button" onclick="copyValue()">Copy</button>
+            <p class="copy-status" id="copy-status"></p>
+        </div>
+
+        <div id="cash-message" class="cash-message hidden">
+            <div class="cash-icon">💵</div>
+            <p>Just put the cash in the black bag near buttons socket.</p>
             <strong>Every donation matters!</strong>
         </div>
 
-        <div id="error" class="error" style="display:none;">
-            Invalid payment method.
-        </div>
+        <div id="error" class="error hidden">Invalid payment method.</div>
 
-        <button
-            type="button"
-            class="back-button"
-            onclick="goBackToDonations()">
+        <button type="button" class="back-button" onclick="goBackToDonations()">
             ← Back to Donations
         </button>
 
     </div>
 
     <script>
+        // Add an optional "address" to usdt / btc to show a copyable wallet address.
         const payments = {
-            easypaisa: {
-                name: "Easypaisa",
-                image: "easypaisa-qr.png"
-            },
-
-            jazzcash: {
-                name: "JazzCash",
-                image: "jazzcash-qr.jpg"
-            },
-
-            nayapay: {
-                name: "NayaPay",
-                image: "nayapay-qr.png"
-            },
+            easypaisa: { name: "Easypaisa", icon: "📱", logo: "easypaisa-logo.png", image: "easypaisa-qr.png" },
+            jazzcash:  { name: "JazzCash",  icon: "📲", logo: "jazzcash-logo.png", image: "jazzcash-qr.jpg" },
+            nayapay:   { name: "NayaPay",   icon: "💳", logo: "nayapay-logo.png", image: "nayapay-qr.png" },
 
             sadapay: {
                 name: "SadaPay",
-                type: "iban"
+                icon: "🏦",
+                logo: "sadapay-logo.png",
+                type: "copy",
+                label: "SadaPay IBAN",
+                value: "PK69SADA0000003452584965",
+                buttonText: "Copy IBAN",
+                copiedText: "IBAN copied!",
+                text: "Use the IBAN below to send your donation."
             },
 
             usdt: {
                 name: "USDT",
+                icon: "₮",
+                color: "#26a17b",
                 image: "usdt-qr.jpg",
-                network: "TRC20 NETWORK"
+                network: "TRC20 NETWORK",
+                address: ""
             },
 
             btc: {
                 name: "Bitcoin",
+                icon: "₿",
+                color: "#f7931a",
                 image: "btc-qr.jpg",
-                network: "BITCOIN NETWORK"
+                network: "BITCOIN NETWORK",
+                address: ""
             },
 
-            cash: {
-                name: "Cash Donation",
-                type: "cash"
-            }
+            cash: { name: "Cash Donation", icon: "💵", color: "#168c50", type: "cash" }
         };
 
-        const params = new URLSearchParams(window.location.search);
-        const method = params.get("method");
-        const payment = payments[method];
+        const $ = (id) => document.getElementById(id);
 
-        const title = document.getElementById("payment-title");
-        const description = document.getElementById("description");
-        const qrImage = document.getElementById("qr-image");
-        const network = document.getElementById("network");
-        const cashMessage = document.getElementById("cash-message");
-        const ibanSection = document.getElementById("iban-section");
-        const error = document.getElementById("error");
+        const params = new URLSearchParams(window.location.search);
+        const payment = payments[params.get("method")];
+
+        function setBadge(p) {
+            const badge = $("badge");
+            if (p.logo) {
+                const img = document.createElement("img");
+                img.src = p.logo;
+                img.alt = p.name + " logo";
+                img.onerror = function () {
+                    badge.classList.remove("logo");
+                    badge.textContent = p.icon;
+                };
+                badge.textContent = "";
+                badge.classList.add("logo");
+                badge.appendChild(img);
+            } else {
+                badge.textContent = p.icon;
+                if (p.color) {
+                    badge.style.background = p.color;
+                    badge.style.color = "#fff";
+                }
+            }
+        }
+
+        function show(el) { el.classList.remove("hidden"); }
+        function hide(el) { el.classList.add("hidden"); }
 
         if (payment) {
 
-            title.textContent = payment.name;
-            document.title = payment.name;
+            $("payment-title").textContent = payment.name;
+            setBadge(payment);
+            document.title = payment.name + " – Donation";
 
-            if (payment.type === "iban") {
+            if (payment.type === "copy") {
 
-                qrImage.style.display = "none";
-                description.textContent = "Use the IBAN below to send your donation.";
-                ibanSection.style.display = "block";
+                hide($("qr-wrap"));
+                $("description").textContent = payment.text;
+                $("copy-label").textContent = payment.label;
+                $("copy-value").textContent = payment.value;
+                $("copy-btn").textContent = payment.buttonText;
+                show($("copy-section"));
 
             } else if (payment.type === "cash") {
 
-                qrImage.style.display = "none";
-                description.textContent = "Support our shuttle collection.";
-                cashMessage.style.display = "block";
+                hide($("qr-wrap"));
+                $("description").textContent = "Support our shuttle collection.";
+                show($("cash-message"));
 
             } else {
 
-                qrImage.src = payment.image;
-                qrImage.alt = payment.name + " QR Code";
+                const img = $("qr-image");
+                img.src = payment.image;
+                img.alt = payment.name + " QR Code";
 
-                qrImage.onerror = function () {
-                    qrImage.style.display = "none";
-                    error.textContent =
-                        "QR image not found. Please check the image filename.";
-                    error.style.display = "block";
+                img.onerror = function () {
+                    hide($("qr-wrap"));
+                    $("error").textContent = "QR image not found. Please check the image filename.";
+                    show($("error"));
                 };
 
                 if (payment.network) {
-                    network.textContent = payment.network;
-                    network.style.display = "inline-block";
+                    $("network").textContent = payment.network;
+                    show($("network"));
+                }
+
+                if (payment.address) {
+                    $("copy-label").textContent = payment.name + " address";
+                    $("copy-value").textContent = payment.address;
+                    $("copy-btn").textContent = "Copy address";
+                    payment.copiedText = "Address copied!";
+                    payment.value = payment.address;
+                    show($("copy-section"));
                 }
             }
 
         } else {
 
-            title.textContent = "Payment Not Found";
-            qrImage.style.display = "none";
-            description.style.display = "none";
-            error.style.display = "block";
+            $("payment-title").textContent = "Payment Not Found";
+            $("badge").textContent = "⚠️";
+            hide($("qr-wrap"));
+            hide($("description"));
+            show($("error"));
         }
 
-        function copyIBAN() {
-            const iban = document.getElementById("iban-number").textContent.trim();
-            const status = document.getElementById("copy-status");
+        function copyValue() {
+            const text = $("copy-value").textContent.trim();
+            const status = $("copy-status");
+            const okMsg = (payment && payment.copiedText) || "Copied!";
 
             function fallbackCopy() {
                 const temp = document.createElement("textarea");
-                temp.value = iban;
+                temp.value = text;
                 document.body.appendChild(temp);
                 temp.select();
                 try {
                     document.execCommand("copy");
-                    status.textContent = "IBAN copied!";
+                    status.textContent = okMsg;
                 } catch (e) {
                     status.textContent = "Copy failed. Please copy manually.";
                 }
@@ -315,12 +413,14 @@
             }
 
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(iban)
-                    .then(() => { status.textContent = "IBAN copied!"; })
+                navigator.clipboard.writeText(text)
+                    .then(() => { status.textContent = okMsg; })
                     .catch(fallbackCopy);
             } else {
                 fallbackCopy();
             }
+
+            setTimeout(() => { status.textContent = ""; }, 2500);
         }
 
         function goBackToDonations() {
