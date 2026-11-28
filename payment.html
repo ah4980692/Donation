@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light only">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment</title>
 
@@ -18,19 +19,7 @@
             --shadow: 0 8px 28px rgba(20, 60, 40, 0.12);
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0e1713;
-                --card: #17241d;
-                --text: #e8f2ec;
-                --muted: #8fa398;
-                --green: #3ccf84;
-                --green-dark: #2aa868;
-                --soft: #1b3326;
-                --border: #2a4234;
-                --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
-            }
-        }
+
 
         * { box-sizing: border-box; }
 
@@ -173,9 +162,7 @@
         .copy-btn:hover { background: var(--green-dark); }
         .copy-btn:active { transform: scale(0.97); }
 
-        @media (prefers-color-scheme: dark) {
-            .copy-btn, .back-button { color: #08130d; }
-        }
+
 
         .copy-status {
             color: var(--green);
