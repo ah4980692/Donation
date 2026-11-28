@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,127 +6,194 @@
     <title>Donation for Shuttle</title>
 
     <style>
-        * {
-            box-sizing: border-box;
+        :root {
+            --bg: #eef5f1;
+            --card: #ffffff;
+            --text: #14281f;
+            --muted: #6b7d73;
+            --green: #168c50;
+            --green-dark: #0f6b3c;
+            --soft: #e2f4e9;
+            --shadow: 0 4px 16px rgba(20, 60, 40, 0.08);
+            --shadow-hover: 0 10px 26px rgba(20, 60, 40, 0.16);
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e1713;
+                --card: #17241d;
+                --text: #e8f2ec;
+                --muted: #8fa398;
+                --green: #3ccf84;
+                --green-dark: #2aa868;
+                --soft: #1b3326;
+                --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             padding: 20px;
-            font-family: Arial, sans-serif;
-            background: #f3f7f5;
-            color: #172b22;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background:
+                radial-gradient(circle at top, var(--soft), transparent 55%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 760px;
             margin: auto;
         }
 
         header {
             text-align: center;
-            padding: 25px 15px;
+            padding: 30px 10px 15px;
         }
 
         .shuttle {
-            font-size: 65px;
-            margin-bottom: 10px;
+            font-size: 64px;
+            display: inline-block;
+            animation: bounce 2.4s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-10px) rotate(8deg); }
         }
 
         h1 {
-            color: #168c50;
-            font-size: clamp(30px, 7vw, 42px);
+            color: var(--green);
+            font-size: clamp(30px, 7vw, 44px);
             letter-spacing: 2px;
-            line-height: 1.15;
-            margin: 0;
+            line-height: 1.1;
+            margin: 10px 0 0;
         }
 
         h1 span {
             display: block;
-            font-size: 0.75em;
-            letter-spacing: 2px;
+            font-size: 0.7em;
         }
 
         .subtitle {
-            color: #64756c;
+            color: var(--muted);
             font-size: 16px;
-            margin-top: 15px;
+            margin: 14px 0 0;
         }
 
         .notice {
-            background: #e2f4e9;
-            border-left: 4px solid #168c50;
+            background: var(--soft);
+            border: 1px solid rgba(22, 140, 80, 0.25);
             padding: 14px;
-            border-radius: 8px;
+            border-radius: 12px;
             text-align: center;
-            margin: 15px 0 25px;
-            color: #24623e;
+            margin: 22px 0 24px;
+            color: var(--green-dark);
+            font-weight: 600;
         }
+
+        @media (prefers-color-scheme: dark) {
+            .notice { color: var(--green); }
+        }
+
 
         .payment-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
         }
 
         .payment-card {
-            display: block;
-            background: white;
-            padding: 30px 15px;
-            border-radius: 15px;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--card);
+            padding: 18px 16px;
+            border-radius: 16px;
             text-decoration: none;
-            color: #168c50;
-            font-size: 19px;
-            font-weight: bold;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-            transition: 0.2s;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            border: 1px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
 
-        .payment-card:hover {
+        .payment-card:hover,
+        .payment-card:focus-visible {
             transform: translateY(-4px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--green);
+            outline: none;
         }
 
-        .payment-card span {
+        .payment-card:active { transform: scale(0.98); }
+
+        .icon {
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            color: #fff;
+            background: var(--c, var(--green));
+        }
+
+        .icon.logo {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 6px;
+        }
+
+        .icon.logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
-            font-size: 13px;
-            color: #829087;
-            margin-top: 10px;
-            font-weight: normal;
         }
 
-        .cash-card {
-            grid-column: 1 / -1;
+        .info strong {
+            display: block;
+            font-size: 17px;
         }
+
+        .info span {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .arrow {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .payment-card:hover .arrow { transform: translateX(4px); color: var(--green); }
+
+        .full { grid-column: 1 / -1; }
 
         footer {
             text-align: center;
-            color: #829087;
-            font-size: 13px;
-            padding: 30px 10px 15px;
+            color: var(--muted);
+            font-size: 14px;
+            padding: 34px 10px 15px;
         }
 
-        @media (max-width: 600px) {
-            .payment-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .payment-card {
-                padding: 25px 10px;
-                font-size: 16px;
-            }
-
-            .cash-card {
-                grid-column: 1 / -1;
-            }
+        @media (max-width: 520px) {
+            .payment-grid { grid-template-columns: 1fr; }
         }
 
-        @media (max-width: 350px) {
-            .payment-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .shuttle { animation: none; }
+            .payment-card, .arrow { transition: none; }
         }
     </style>
 </head>
@@ -144,59 +210,92 @@
                 <span>FOR SHUTTLE</span>
             </h1>
 
-            <p class="subtitle">
-                Help us grab a shuttle.
-            </p>
+            <p class="subtitle">Help us grab a shuttle.</p>
         </header>
 
-        <div class="notice">
-            Every donation matters.
-        </div>
+        <div class="notice">Every donation matters.</div>
 
         <div class="payment-grid">
 
+            <a class="payment-card full" href="payment.html?method=cash" style="--c:#168c50">
+                <div class="icon">💵</div>
+                <div class="info"><strong>Cash</strong><span>Donate in cash</span></div>
+                <div class="arrow">›</div>
+            </a>
+
             <a class="payment-card" href="payment.html?method=easypaisa">
-                Easypaisa
-                <span>Tap to view QR code</span>
+                <div class="icon logo"><img src="easypaisa-logo.png" alt="Easypaisa logo" onerror="this.replaceWith(document.createTextNode('📱'))"></div>
+                <div class="info"><strong>Easypaisa</strong><span>Tap to view QR code</span></div>
+                <div class="arrow">›</div>
             </a>
 
             <a class="payment-card" href="payment.html?method=jazzcash">
-                JazzCash
-                <span>Tap to view QR code</span>
+                <div class="icon logo"><img src="jazzcash-logo.png" alt="JazzCash logo" onerror="this.replaceWith(document.createTextNode('📲'))"></div>
+                <div class="info"><strong>JazzCash</strong><span>Tap to view QR code</span></div>
+                <div class="arrow">›</div>
             </a>
 
             <a class="payment-card" href="payment.html?method=nayapay">
-                NayaPay
-                <span>Tap to view QR code</span>
+                <div class="icon logo"><img src="nayapay-logo.png" alt="NayaPay logo" onerror="this.replaceWith(document.createTextNode('💳'))"></div>
+                <div class="info"><strong>NayaPay</strong><span>Tap to view QR code</span></div>
+                <div class="arrow">›</div>
             </a>
 
             <a class="payment-card" href="payment.html?method=sadapay">
-                SadaPay
-                <span>Tap to view QR code</span>
+                <div class="icon logo"><img src="sadapay-logo.png" alt="SadaPay logo" onerror="this.replaceWith(document.createTextNode('🏦'))"></div>
+                <div class="info"><strong>SadaPay</strong><span>Pay via IBAN</span></div>
+                <div class="arrow">›</div>
             </a>
 
-            <a class="payment-card" href="payment.html?method=usdt">
-                USDT
-                <span>TRC20 Network</span>
+            <a class="payment-card" href="payment.html?method=usdt" style="--c:#26a17b">
+                <div class="icon">₮</div>
+                <div class="info"><strong>USDT</strong><span>TRC20 Network</span></div>
+                <div class="arrow">›</div>
             </a>
 
-            <a class="payment-card" href="payment.html?method=btc">
-                Bitcoin
-                <span>Bitcoin Network</span>
+            <a class="payment-card" href="payment.html?method=btc" style="--c:#f7931a">
+                <div class="icon">₿</div>
+                <div class="info"><strong>Bitcoin</strong><span>Bitcoin Network</span></div>
+                <div class="arrow">›</div>
             </a>
 
-            <a class="payment-card cash-card" href="payment.html?method=cash">
-                Cash
-                <span>Donate in cash</span>
-            </a>
 
         </div>
 
-        <footer>
-            Thank you for your support! 🏸
-        </footer>
+        <footer>Thank you for your support! 🏸</footer>
 
     </div>
+
+    <script>
+        // Remember where the visitor was when they opened a payment method,
+        // then slide back to that spot when they return.
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+
+        document.querySelectorAll(".payment-card").forEach(function (card) {
+            card.addEventListener("click", function () {
+                try {
+                    sessionStorage.setItem("donationScrollY", String(window.scrollY));
+                } catch (e) {}
+            });
+        });
+
+        window.addEventListener("load", function () {
+            var saved = null;
+            try {
+                saved = sessionStorage.getItem("donationScrollY");
+                sessionStorage.removeItem("donationScrollY");
+            } catch (e) {}
+
+            if (saved !== null) {
+                window.scrollTo(0, 0);
+                setTimeout(function () {
+                    window.scrollTo({ top: parseInt(saved, 10), behavior: "smooth" });
+                }, 250);
+            }
+        });
+    </script>
 
 </body>
 </html>
