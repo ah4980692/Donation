@@ -19,8 +19,6 @@
             --shadow: 0 8px 28px rgba(20, 60, 40, 0.12);
         }
 
-
-
         * { box-sizing: border-box; }
 
         body {
@@ -162,8 +160,6 @@
         .copy-btn:hover { background: var(--green-dark); }
         .copy-btn:active { transform: scale(0.97); }
 
-
-
         .copy-status {
             color: var(--green);
             font-size: 13px;
@@ -212,7 +208,7 @@
             .payment-container { animation: none; }
         }
     </style>
-    
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40VL2E2DTF"></script>
 <script>
@@ -251,9 +247,10 @@
         </div>
 
         <div id="cash-message" class="cash-message hidden">
-            <div class="cash-icon">💵</div>
-            <p>Just put the cash in the black bag near electrial switchboard.</p>
-            <strong>Every donation matters!</strong>
+            <div class="cash-icon">🚫</div>
+            <p>Cash was available from 2:30 to 3:45.</p>
+            <p>This payment option is currently not available.</p>
+            <strong>Please use another payment method.</strong>
         </div>
 
         <div id="error" class="error hidden">Invalid payment method.</div>
@@ -352,7 +349,7 @@
             } else if (payment.type === "cash") {
 
                 hide($("qr-wrap"));
-                $("description").textContent = "Support our shuttle collection.";
+                $("description").textContent = "Cash collection is over for now.";
                 show($("cash-message"));
 
             } else {
